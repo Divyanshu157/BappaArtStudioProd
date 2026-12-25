@@ -1,0 +1,185 @@
+/* Keep the ornaments behind the copy, including when the footer stacks. */
+.studio-foot,
+.contact-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.studio-foot {
+  background: linear-gradient(105deg, #171c19, #141713 58%, #191e1a);
+  padding-block: clamp(42px, 4.5vw, 76px);
+  border-top: 1px solid #cfb78966;
+}
+.studio-foot::before,
+.contact-panel::before {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    url('/lotus-linework.svg') left -135px bottom -155px / 400px no-repeat,
+    url('/lotus-linework.svg') right -115px top -160px / 385px no-repeat;
+  filter: grayscale(1) brightness(1.9) sepia(0.4);
+  opacity: 0.68;
+}
+.contact-panel::before {
+  background-size: 520px;
+  opacity: 0.35;
+}
+.studio-foot a {
+  overflow-wrap: anywhere;
+}
+.studio-foot strong {
+  letter-spacing: 0.03em;
+}
+.studio-foot > div {
+  min-width: 0;
+}
+.atelier {
+  --portrait: 0%;
+}
+.journal:is([data-page='/heritage-restoration'], [data-page='/vision-values']) {
+  --portrait: 100%;
+}
+.journal:is([data-page='/care-maintenance'], [data-page='/why-we-exist']),
+.guide {
+  --portrait: 50%;
+}
+
+/* All three drawings share one 3:1 asset. Each position shows a full portrait. */
+.guide::after,
+.journal-body > :first-child::after,
+.closing::before,
+.closing::after {
+  content: '';
+  display: block;
+  pointer-events: none;
+  aspect-ratio: 1;
+  background: url('/jaipur-devotion.webp') var(--portrait) center / 300% 100%
+    no-repeat;
+  mix-blend-mode: multiply;
+}
+.journal-body > :first-child::after {
+  width: min(78%, 26vw, 34vh, 340px);
+  margin-top: 24px;
+  opacity: 0.58;
+}
+.guide {
+  position: relative;
+  padding-right: min(32vw, 460px);
+  min-height: min(31vw, 418px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.guide::after {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: min(29vw, 390px);
+  transform: translateY(-50%);
+  opacity: 0.72;
+}
+.closing,
+.journal-end {
+  background-color: #f7eddd;
+  background-image: radial-gradient(
+    ellipse at center,
+    #fff9ee,
+    transparent 78%
+  );
+  border-block: 1px solid #dfc8a180;
+}
+.closing {
+  position: relative;
+  padding-inline: 22%;
+}
+.closing::before,
+.closing::after {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  height: min(85%, 17vw);
+  opacity: 0.6;
+}
+.closing::before {
+  left: 4%;
+}
+.closing::after {
+  right: 4%;
+  --portrait: 100%;
+}
+.journal-end {
+  background-image: var(--ornament), var(--ornament);
+  background-repeat: no-repeat;
+  background-size: 230px;
+  background-position:
+    left -75px center,
+    right -75px center;
+}
+@media (max-width: 760px) {
+  .guide {
+    padding-right: 0;
+    display: block;
+    min-height: auto;
+  }
+  .guide::after {
+    position: static;
+    transform: none;
+    width: 138px;
+    margin: 16px auto 0;
+  }
+  .journal-body > :first-child::after {
+    display: none;
+  }
+  .journal-intro > div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    min-height: 100px;
+    padding-right: 30%;
+  }
+  .journal-intro > div::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    width: 28%;
+    max-width: 132px;
+    aspect-ratio: 1;
+    background: url('/jaipur-devotion.webp') var(--portrait) center / 300% 100%
+      no-repeat;
+    opacity: 0.72;
+    mix-blend-mode: multiply;
+  }
+  .journal-intro h1 {
+    font-size: clamp(29px, 7.6vw, 46px);
+    overflow-wrap: anywhere;
+  }
+  .closing {
+    padding: 26px 5%;
+  }
+  .closing h2 {
+    font-size: 32px;
+  }
+  .closing::after,
+  .closing::before {
+    display: none;
+  }
+  .closing,
+  .journal-end {
+    background-image: var(--ornament), var(--ornament);
+    background-size: 180px;
+    background-position:
+      left -102px bottom -35px,
+      right -102px top -35px;
+    background-repeat: no-repeat;
+  }
+  .studio-foot::before {
+    background-size: 305px;
+    background-position:
+      left -138px bottom -70px,
+      right -116px top -84px;
+  }
+}

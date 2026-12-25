@@ -1,156 +1,55 @@
-import { collectionImage } from "@/src/lib/media";
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronLeft, ChevronRight, ArrowDown } from 'lucide-react';
-import { cn } from '@/src/lib/utils';
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 
-const slides = [
-  {
-    desktopImage: "/media-v1/banner2.webp",
-    mobileImage: collectionImage("ganesh/g1.webp"),
-    title: "The Soul of Marble",
-    subtitle: "Meticulously handcrafted using timeless techniques passed through generations."
-  },
-  {
-    desktopImage: "/media-v1/banner3.webp",
-    mobileImage: collectionImage("saraswati/s1.webp"),
-    title: "Bespoke Divine Creations",
-    subtitle: "Tailored to your space and devotion, bringing spiritual energy to your home."
-  },
-  {
-    desktopImage: "/media-v1/mama.webp",
-    mobileImage: collectionImage("radha-krishna/rk1.webp"),
-    title: "Ancient Art Meets Modern Grace",
-    subtitle: "Crafting divine sculptures for over five decades with unwavering devotion."
-  }
-];
-
-const Hero = () => {
-  const [current, setCurrent] = useState(0);
-  const [touchStart, setTouchStart] = useState<number | null>(null);
-
-  const next = () => setCurrent((prev) => (prev + 1) % slides.length);
-  const prev = () => setCurrent((prev) => (prev - 1 + slides.length) % slides.length);
-
-  // Animation duration reduced by 30%
-  useEffect(() => {
-    const timer = setInterval(next, 7000); // was 10000
-    return () => clearInterval(timer);
-  }, []);
-
-  const handleTouchStart = (e: React.TouchEvent) => {
-    setTouchStart(e.touches[0].clientX);
-  };
-
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    if (touchStart === null) return;
-    
-    const touchEnd = e.changedTouches[0].clientX;
-    const diff = touchStart - touchEnd;
-    
-    if (Math.abs(diff) > 50) {
-      if (diff > 0) next();
-      else prev();
-    }
-    
-    setTouchStart(null);
-  };
-
+const works = ['Durga', 'Saraswati', 'Ram'];
+export default function Hero() {
+  const [index, setIndex] = useState(0);
+  const cycle = (step: number) =>
+    setIndex((index + step + works.length) % works.length);
   return (
-    <section 
-      className="relative h-screen w-full overflow-hidden bg-neutral-950" 
-      aria-label="Hero slideshow featuring marble sculptures"
-      onTouchStart={handleTouchStart}
-      onTouchEnd={handleTouchEnd}
-    >
-      <AnimatePresence initial={false} mode="sync">
-        <motion.div
-          key={current}
-          initial={{ opacity: 0, scale: 1.1 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 1.05, ease: "easeInOut" }}
-          className="absolute inset-0"
-        >
-          <picture>
-            <source media="(max-width: 768px)" srcSet={slides[current].mobileImage} />
-            <img src={slides[current].desktopImage} alt={slides[current].title}
-              fetchPriority="high" className="absolute inset-0 w-full h-full object-cover object-top md:object-center" />
-          </picture>
-          <div className="absolute inset-0 bg-black/40" />
-        </motion.div>
-      </AnimatePresence>
-
-      <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6 z-10">
-        <motion.h1 
-          key={`h1-${current}`}
-          initial={{ y: 20, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.5 }}
-          className="text-5xl md:text-8xl font-serif font-bold text-white mb-6 max-w-5xl leading-tight text-shadow"
-        >
-          {slides[current].title}
-        </motion.h1>
-        <motion.p 
-          key={`p-${current}`}
-          initial={{ y: 20, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.7 }}
-          className="text-xl md:text-2xl text-white/90 font-light max-w-3xl text-shadow mb-10"
-        >
-          {slides[current].subtitle}
-        </motion.p>
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1 }}
-          className="flex gap-4"
-        >
-          <Link to="/products" className="px-8 py-4 bg-accent text-black font-bold rounded-full hover:scale-105 transition-transform shadow-lg">
-            Explore Gallery
-          </Link>
-          <Link to="/contact" className="px-8 py-4 bg-white/10 backdrop-blur-md text-white font-bold rounded-full border border-white/20 hover:bg-white/20 transition-all">
-            Custom Commission
-          </Link>
-        </motion.div>
+    <section className="studio-hero" aria-label="Featured sculpture">
+      <div className={'hero-art view-' + index}>
+        <img
+          key={index}
+          fetchPriority="high"
+          src={'/media-v1/banner' + (index === 2 ? 3 : 2) + '.webp'}
+          alt={works[index] + ' in white marble'}
+        />
       </div>
-
-      {/* Controls */}
-      <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 flex justify-between px-6 z-20">
-        <button onClick={prev} className="p-0 md:p-3 rounded-none md:rounded-full bg-transparent md:bg-black/20 hover:bg-accent hover:text-black text-white transition-all backdrop-blur-sm cursor-pointer">
-          <ChevronLeft size={32} />
+      <div className="hero-copy">
+        <p className="eyebrow">Marble sculpture studio · Jaipur, India</p>
+        <h1>
+          Devotion, <br />
+          <em>carved in marble.</em>
+        </h1>
+        <p>
+          Hand-carved murtis and bespoke sculptures, shaped by the artisans of
+          Jaipur.
+        </p>
+        <div className="hero-actions">
+          <Link className="studio-btn" to="/products">
+            Explore Collections <ArrowRight size={18} />
+          </Link>
+          <Link className="text-link" to="/contact#commission-form">
+            Commission a Sculpture
+          </Link>
+        </div>
+      </div>
+      <div className="slide-bar">
+        <button aria-label="Previous sculpture" onClick={() => cycle(-1)}>
+          <ChevronLeft size={19} />
         </button>
-        <button onClick={next} className="p-0 md:p-3 rounded-none md:rounded-full bg-transparent md:bg-black/20 hover:bg-accent hover:text-black text-white transition-all backdrop-blur-sm cursor-pointer">
-          <ChevronRight size={32} />
+        <span aria-live="polite">
+          0{index + 1} <i /> 03
+        </span>
+        <button aria-label="Next sculpture" onClick={() => cycle(1)}>
+          <ChevronRight size={19} />
         </button>
       </div>
-
-      {/* Indicators */}
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex gap-3 z-20">
-        {slides.map((_, i) => (
-          <button
-            key={i}
-            onClick={() => setCurrent(i)}
-            className={cn(
-              "w-3 h-3 rounded-full transition-all cursor-pointer",
-              current === i ? "bg-accent w-8" : "bg-white/50"
-            )}
-          />
-        ))}
-      </div>
-
-      {/* Scroll Indicator */}
-      <motion.div 
-        animate={{ y: [0, 10, 0] }}
-        transition={{ repeat: Infinity, duration: 2 }}
-        className="absolute bottom-10 right-10 z-20 text-white/50 hidden md:flex flex-col items-center gap-2"
-      >
-        <span className="text-[10px] uppercase tracking-[0.3em] font-bold rotate-90 mb-8 origin-right">Scroll</span>
-        <ArrowDown size={20} />
-      </motion.div>
+      <Link className="hero-label" to={'/products?category=' + works[index]}>
+        {works[index]} <ArrowRight size={16} />
+      </Link>
     </section>
   );
-};
-
-export default Hero;
+}

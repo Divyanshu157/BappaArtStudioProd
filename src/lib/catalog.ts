@@ -16,7 +16,7 @@ interface Row {
   description: string;
 }
 
-async function loadProducts(signal: AbortSignal) {
+export async function loadProducts(signal: AbortSignal) {
   const rows: Row[] = [];
   for (;;) {
     const response = await fetch(url + '/rest/v1/products?select=id,title,category,dimensions,price,description&order=created_at.desc,id.desc&limit=100&offset=' + rows.length,
@@ -32,7 +32,7 @@ async function loadProducts(signal: AbortSignal) {
   }));
 }
 
-async function loadRemoved(signal: AbortSignal) {
+export async function loadRemoved(signal: AbortSignal) {
   const response = await fetch(url + '/rest/v1/removed_collection?select=id', {
     headers: {apikey:key}, signal, cache:'no-store'
   });
@@ -43,11 +43,12 @@ async function loadRemoved(signal: AbortSignal) {
   return new Set(rows.map(row => row.id));
 }
 
+export const snapshot: {products?:Product[]} = {};
 export function useCatalog() {
-  const [products, setProducts] = useState<Product[]>(configured ? [] : PRODUCTS);
+  const [products, setProducts] = useState<Product[]>(snapshot.products ?? (configured ? [] : PRODUCTS));
   const [removed, setRemoved] = useState<Product[]>([]);
   const [canManage, setCanManage] = useState(false);
-  const [loading, setLoading] = useState(configured);
+  const [loading, setLoading] = useState(configured && !snapshot.products);
   const [error, setError] = useState(false);
   const [version, setVersion] = useState(0);
   const refresh = useCallback(() => setVersion(current => current + 1), []);

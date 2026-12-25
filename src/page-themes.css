@@ -1,0 +1,513 @@
+/* Painted mastheads. Leave the focal point on the right clear of copy. */
+.atelier {
+  --city: url('/pink-city.webp');
+  --garden: url('/lotus-garden.webp');
+  --arches: url('/temple-arches.webp');
+}
+.painted-banner {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: clamp(246px, 22vw, 410px);
+  padding: 32px 0;
+  background: #faedd9;
+}
+.painted-banner:before,
+.collection-sky:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    var(--veil),
+    var(--scene) var(--position, center) / cover no-repeat;
+}
+.painted-banner h1 {
+  font-size: clamp(42px, 4.35vw, 82px);
+  letter-spacing: -0.04em;
+}
+.painted-banner .wrap {
+  margin: auto;
+}
+.painted-banner .wrap > * {
+  max-width: 57%;
+}
+.painted-banner .wrap > p:not(.eyebrow) {
+  font:
+    500 clamp(15px, 1.15vw, 19px)/1.6 'Manrope Variable',
+    sans-serif;
+  margin-top: 15px;
+  max-width: min(54%, 62ch);
+  color: inherit;
+}
+.city {
+  --scene: var(--city);
+  --position: 75% center;
+  --veil: linear-gradient(
+    90deg,
+    #fff2defc 2%,
+    #ffefd9f2 32%,
+    #ffefd9bc 51%,
+    transparent 74%
+  );
+  color: #492619;
+}
+.garden,
+.carving {
+  --scene: var(--garden);
+  --veil: linear-gradient(90deg, #0c2425f5 0%, #0c2425d9 42%, transparent 80%);
+  --position: 80% 18%;
+  color: white;
+}
+.carving {
+  --scene: url('/media-v1/mama.webp');
+  --position: center 43%;
+  --veil: linear-gradient(
+    90deg,
+    #1f1915fa,
+    #211d17e6 38%,
+    #211d1770 67%,
+    transparent
+  );
+  min-height: clamp(304px, 29vw, 520px);
+}
+.painted-banner:is(.garden, .carving) .eyebrow,
+.visit-intro .eyebrow {
+  color: #f1cc8c;
+}
+.arcade {
+  --scene: var(--arches);
+  --position: 70% center;
+  --veil: linear-gradient(
+    90deg,
+    #351e16ed,
+    #351e16ce 39%,
+    #351e1670 58%,
+    transparent 83%
+  );
+  color: #fff9ed;
+}
+.arcade .eyebrow {
+  color: #ffdc99;
+}
+.library {
+  --scene: var(--arches);
+  --veil: linear-gradient(
+    90deg,
+    #fff7eafc,
+    #fff7eaf5 38%,
+    #fff7ead6 57%,
+    transparent 87%
+  );
+  color: #422d1d;
+}
+.library .wrap > p:not(.eyebrow) {
+  max-width: 48%;
+}
+.journal[data-page='/why-we-exist'] .journal-photo {
+  margin-top: 32px;
+  max-height: 300px;
+  object-fit: cover;
+  object-position: center 27%;
+}
+.journal[data-page='/where-were-going'] .city {
+  --position: left center;
+  --veil: linear-gradient(90deg, #402013ec, #592d1ada 38%, transparent 81%);
+  color: white;
+}
+.journal[data-page='/where-were-going'] .eyebrow {
+  color: #ffdfab;
+}
+.journal[data-page='/faces-behind'] .studio-team {
+  padding-top: 36px;
+}
+.studio-team img {
+  border-radius: 46% 46% 6px 6px;
+  outline: 1px solid #ead6ab;
+  outline-offset: -8px;
+}
+.journal:is([data-page='/care-maintenance'], [data-page='/vision-values']) {
+  background-color: #f6f8f2;
+}
+.journal:is(
+    [data-page='/signature-crafting'],
+    [data-page='/vision-values'],
+    [data-page='/where-were-going']
+  )
+  .journal-body {
+  display: block;
+}
+.journal:is(
+    [data-page='/signature-crafting'],
+    [data-page='/vision-values'],
+    [data-page='/where-were-going']
+  )
+  .journal-body
+  > h2 {
+  position: static;
+  text-align: center;
+  margin: 0 0 28px;
+  font-size: clamp(36px, 3.5vw, 58px);
+}
+.journal:is(
+    [data-page='/signature-crafting'],
+    [data-page='/vision-values'],
+    [data-page='/where-were-going']
+  )
+  .journal-body
+  > h2:after {
+  display: none;
+}
+.journal:is([data-page='/signature-crafting'], [data-page='/vision-values'])
+  .studio-notes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.journal[data-page='/signature-crafting'] .studio-notes li {
+  border: 1px solid #ddcdb8;
+  border-radius: 8px;
+  background: linear-gradient(110deg, #fffaf0, white);
+  padding: 24px;
+  gap: 16px;
+}
+.journal[data-page='/signature-crafting'] .studio-notes span {
+  color: #805b2d;
+  font: 600 32px/1 var(--serif);
+}
+.journal[data-page='/vision-values'] .studio-notes li {
+  padding: 24px;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 3px 18px #2038300a;
+  border: 0;
+}
+.journal[data-page='/vision-values'] .studio-notes span {
+  border-radius: 50%;
+  height: 38px;
+  width: 38px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: #20423a;
+  color: #ffefbf;
+}
+.journal[data-page='/where-were-going'] .studio-notes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+.journal[data-page='/where-were-going'] li {
+  display: block;
+}
+.journal[data-page='/where-were-going'] h3 {
+  margin-top: 12px;
+}
+.journal[data-page='/heritage-restoration'] ol {
+  border-left: 1px solid #c9ac81;
+  padding-left: 28px;
+}
+.journal[data-page='/heritage-restoration'] li {
+  position: relative;
+  border: none;
+  padding: 12px 0;
+  gap: 14px;
+}
+.journal[data-page='/heritage-restoration'] li:before {
+  content: '';
+  position: absolute;
+  left: -34px;
+  top: 23px;
+  width: 11px;
+  height: 11px;
+  transform: rotate(45deg);
+  background: #ab7f42;
+}
+.journal[data-page='/faq'] details {
+  background: #fff;
+  border: 1px solid #e3d8c7;
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-bottom: 10px;
+}
+.journal[data-page='/faq'] summary {
+  font:
+    600 clamp(16px, 1.2vw, 21px)/1.45 'Manrope Variable',
+    sans-serif;
+}
+.journal[data-page='/faq'] summary:after {
+  font-size: 22px;
+}
+/* Keep the artwork compact on the searchable gallery. */
+.collection-sky {
+  position: relative;
+  isolation: isolate;
+  background: #14302e;
+  --scene: var(--garden);
+  --position: 80% top;
+  --veil: linear-gradient(90deg, #071e1ee8, #122e2fbb 42%, transparent 80%);
+  padding: clamp(22px, 3vw, 48px) 0;
+  color: #fff;
+}
+.collection-sky .catalog-heading h1 {
+  color: #fff;
+  font: 500 clamp(37px, 3.8vw, 68px)/1 var(--serif);
+}
+.collection-sky .catalog-heading p {
+  color: #ffedc0;
+}
+.showcase .catalog {
+  padding-top: 18px;
+}
+.catalog .filters {
+  margin-top: 0;
+}
+.showcase .piece-frame {
+  border-radius: 8px;
+  background: #eee9df;
+}
+.showcase .filters > *:not([aria-pressed='true']) {
+  background: #fff;
+}
+.sculpture-page {
+  background: linear-gradient(180deg, #f7efdf 0, #fffdf9 78vh);
+}
+.sculpture-page .detail-view > button {
+  background: #ece0cf var(--arches) center/cover;
+  isolation: isolate;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.sculpture-page .detail-view > button:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #f8ecd3ad;
+  z-index: -1;
+}
+.sculpture-page .detail-view > div {
+  background: #fffdf9e8;
+  padding: clamp(20px, 2.6vw, 44px);
+  border: 1px solid #ecdfcc;
+  border-radius: 12px;
+}
+.sculpture-page .detail-view {
+  gap: 3vw;
+}
+.sculpture-page .detail-view h1 {
+  font-size: clamp(38px, 3.6vw, 64px);
+}
+.sculpture-page .detail-view img {
+  max-height: 760px;
+}
+.stories .voices {
+  background:
+    linear-gradient(#0b2929a6, #0b292950 46%, #fffaf0 100%) center top / 100%
+      max(265px, 22vw) no-repeat,
+    var(--garden) 80% top/auto max(265px, 22vw) no-repeat,
+    #fffaf0;
+}
+.stories .voices h1 {
+  font: 500 clamp(45px, 4.4vw, 80px)/1 var(--serif);
+  color: #fff;
+  text-shadow: 0 2px 12px #132725;
+  margin: 12px auto clamp(50px, 6vw, 96px);
+}
+.stories .review-window figure {
+  background: #fffdf8;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px #331e1110;
+}
+.stories .review-window figure.highlight {
+  background: white;
+  box-shadow: 0 6px 30px #29170427;
+  outline: 1px solid #dfc28f;
+  outline-offset: -6px;
+}
+.stories .review-window figure:not(.highlight) {
+  margin-top: 22px;
+}
+/* Commission page */
+.enquiries {
+  background: #faf4e9 var(--ornament) right -200px bottom -200px / 520px
+    no-repeat;
+}
+.enquiries .city {
+  min-height: clamp(226px, 18vw, 360px);
+}
+.enquiry-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(310px, 1fr);
+  gap: clamp(20px, 2.4vw, 40px);
+  padding-block: 32px 46px;
+  align-items: stretch;
+}
+.enquiry-layout > section,
+.visit-card {
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 6px 26px #4929090a;
+  border: 1px solid #e6dbc9;
+  overflow: hidden;
+}
+#commission-form {
+  padding: clamp(20px, 2.5vw, 42px);
+  scroll-margin-top: 90px;
+}
+.enquiry-layout h2 {
+  font-size: clamp(34px, 3vw, 52px);
+  margin-bottom: 22px;
+}
+.enquiry-field {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  border: 1px solid #cec5b6;
+  border-radius: 5px;
+  background: #fffcf7;
+  padding: 11px 12px;
+  color: #28251f;
+  outline-color: #946b2e;
+  font-size: 16px;
+}
+.enquiry-layout fieldset {
+  min-width: 0;
+}
+.enquiry-layout button[value='email'] {
+  border-color: #887659;
+  color: #4c3923;
+}
+.enquiry-layout button[value='whatsapp'] {
+  background: #155949;
+  color: white;
+}
+.enquiry-layout button:hover {
+  filter: brightness(0.94);
+}
+.enquiry-layout [role='alert'] {
+  color: #8c2722;
+}
+.visit-card {
+  display: flex;
+  flex-direction: column;
+}
+.visit-intro {
+  padding: 30px;
+  background:
+    linear-gradient(90deg, #172220ed, #1722206b),
+    url('/media-v1/mama.webp') center 44% / cover;
+  color: white;
+}
+.visit-intro h2 {
+  margin: 0;
+}
+.visit-links {
+  display: grid;
+  gap: 16px;
+  padding: clamp(18px, 2vw, 32px);
+  font-size: 15px;
+}
+.visit-links > * {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  overflow-wrap: anywhere;
+}
+.visit-links svg {
+  width: 19px;
+  flex-shrink: 0;
+  color: #8c6328;
+}
+.visit-links a:hover {
+  text-decoration: underline;
+}
+.visit-links .directions {
+  color: #745122;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.visit-card iframe {
+  background: #f7ecdc var(--city) center/cover;
+  width: 100%;
+  min-height: 236px;
+  flex: 1;
+  border: 0;
+}
+@media (max-width: 900px) {
+  .enquiry-layout {
+    grid-template-columns: 1fr;
+  }
+  .painted-banner .wrap > *,
+  .painted-banner .wrap > p:not(.eyebrow) {
+    max-width: 70%;
+  }
+  .painted-banner:before {
+    --position: 76% center;
+  }
+  .journal[data-page='/where-were-going'] .studio-notes {
+    gap: 18px;
+  }
+}
+@media (max-width: 760px) {
+  .painted-banner {
+    padding: 24px 0;
+    min-height: 0;
+  }
+  .painted-banner h1 {
+    font-size: clamp(36px, 9vw, 48px);
+  }
+  .painted-banner .wrap > *,
+  .painted-banner .wrap > p:not(.eyebrow) {
+    max-width: none;
+  }
+  .painted-banner .wrap > p:not(.eyebrow) {
+    margin-top: 10px;
+  }
+  .painted-banner:before {
+    background:
+      linear-gradient(90deg, #ffefdbf5, #fff1dada 60%, #fff1da90),
+      var(--scene) 76% center/cover;
+  }
+  .painted-banner:is(.garden, .arcade, .carving)::before,
+  .journal[data-page='/where-were-going'] .city::before {
+    background:
+      linear-gradient(90deg, #152420f2, #152420ad),
+      var(--scene) 76% center/cover;
+  }
+  .journal:is(
+      [data-page='/signature-crafting'],
+      [data-page='/vision-values'],
+      [data-page='/where-were-going']
+    )
+    .studio-notes {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .collection-sky .catalog-heading h1 {
+    font-size: clamp(30px, 7.6vw, 44px);
+  }
+  .collection-sky {
+    --veil: linear-gradient(90deg, #0d2726ef, #142f2dac);
+    padding: 20px 0;
+  }
+  .collection-sky .catalog-heading {
+    gap: 8px;
+  }
+  .enquiry-layout {
+    padding-block: 18px 28px;
+  }
+  .enquiry-layout label {
+    min-width: 0;
+  }
+  .visit-links {
+    font-size: 14px;
+  }
+  .stories .voices h1 {
+    margin-bottom: 42px;
+  }
+  .sculpture-page .detail-view > div {
+    padding: 18px;
+  }
+}

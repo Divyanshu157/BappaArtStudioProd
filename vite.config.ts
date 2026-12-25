@@ -1,9 +1,17 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
-import {cpSync} from 'node:fs';
+import {cpSync,readFileSync} from 'node:fs';
 import path from 'path';
 import {defineConfig, loadEnv} from 'vite';
 
+
+// Local design fixtures are served by Vite only and never bundled into dist.
+function previewReviews({middlewares}: Pick<import('vite').ViteDevServer,'middlewares'>) {
+  middlewares.use('/__studio-review-samples.json', (_req,res) => {
+    res.setHeader('Content-Type','application/json');
+    res.end(readFileSync('scripts/review-samples.json'));
+  });
+}
 
 export default defineConfig(({mode}) => {
   const env = loadEnv(mode, '.', '');
@@ -11,11 +19,12 @@ export default defineConfig(({mode}) => {
   if (cloud && !(env.VITE_SUPABASE_URL && env.VITE_SUPABASE_PUBLISHABLE_KEY)) {
     throw Error('Set Supabase URL and publishable key before enabling cloud images');
   }
-  const mobile = cloud ? env.VITE_SUPABASE_URL + '/storage/v1/object/public/artwork/collection-v1/' : '/media-v1/';
   return {
     build: {copyPublicDir:false},
     plugins: [react(), tailwindcss(), {
       name: 'studio-images',
+      configureServer: previewReviews,
+      configurePreviewServer: previewReviews,
       transformIndexHtml(html) {
         return html.replace('<!-- hero-preload -->', `
           <script>
@@ -24,8 +33,7 @@ export default defineConfig(({mode}) => {
               preload.rel = 'preload';
               preload.as = 'image';
               preload.fetchPriority = 'high';
-              preload.href = matchMedia('(max-width: 768px)').matches
-                ? '${mobile}${cloud ? 'ganesh-g1' : 'ganesh/g1'}.webp' : '/media-v1/banner2.webp';
+              preload.href = '/media-v1/banner2.webp';
               document.head.append(preload);
             }
           </script>`);
@@ -49,7 +57,7 @@ export default defineConfig(({mode}) => {
       host: true,
       allowedHosts:['9458-27-100-12-194.ngrok-free.app'],
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
-      // Do not modifyâfile watching is disabled to prevent flickering during agent edits.
+      // Do not modifyÃ¢Â€Â”file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',
       
       

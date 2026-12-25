@@ -1,155 +1,186 @@
-import React, { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, ChevronDown } from 'lucide-react';
-import { cn } from '@/src/lib/utils';
+import { useEffect, useId, useRef, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import Procession from './Procession';
+import {
+  Heart,
+  Menu,
+  Search,
+  X,
+  ArrowUpRight,
+  ChevronDown,
+} from 'lucide-react';
 
-interface NavbarProps {
-  transparent?: boolean;
-}
+const studio = [
+  ['Meet the artisans', 'faces-behind'],
+  ['Vision & values', 'vision-values'],
+  ['Our purpose', 'why-we-exist'],
+  ['Our future', 'where-were-going'],
+  ['Heritage restoration', 'heritage-restoration'],
+  ['Care & maintenance', 'care-maintenance'],
+  ['Client stories', 'testimonials'],
+  ['FAQs', 'faq'],
+];
 
-const Navbar: React.FC<NavbarProps> = ({ transparent = false }) => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const location = useLocation();
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const navLinks = [
-    {
-      title: "Behind the Brand",
-      items: [
-        { label: "Vision & Values", path: "/vision-values" },
-        { label: "The Faces Behind", path: "/faces-behind" },
-        { label: "Testimonials", path: "/testimonials" }
-      ]
-    },
-    {
-      title: "What We Stand For",
-      items: [
-        { label: "Why We Exist", path: "/why-we-exist" },
-        { label: "Where We're Going", path: "/where-were-going" }
-      ]
-    },
-    {
-      title: "Studio Services",
-      items: [
-        { label: "Signature Crafting", path: "/signature-crafting" },
-        { label: "Heritage Restoration", path: "/heritage-restoration" },
-        { label: "Care & Maintenance", path: "/care-maintenance" }
-      ]
-    },
-    { label: "Products", path: "/products" },
-    { label: "FAQ", path: "/faq" },
-    { label: "Contact", path: "/contact" }
-  ];
-
-  const isHome = location.pathname === '/';
-  const isTransparent = (transparent || isHome) && !scrolled && !isOpen;
-
+export function Wordmark() {
+  const id = useId();
   return (
-    <nav className={cn(
-      "fixed top-0 w-full z-[100] transition-all duration-500 px-6 py-4",
-      isTransparent ? "bg-transparent" : "bg-black/90 shadow-lg py-2 backdrop-blur-md"
-    )}>
-      <div className="max-w-7xl mx-auto flex justify-between items-center">
-        <Link to="/" className="flex items-center gap-4 group">
-          <img 
-            src="/media-v1/logo.webp"
-            alt="Bappa Art Studio Logo"
-            className="h-15 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-          />
-          <div className="flex flex-col">
-            <span className="text-white font-serif font-bold text-xl tracking-tight leading-none">
-              Bappa Art
-            </span>
-            <span className="text-accent font-sans text-[10px] uppercase tracking-[0.2em] font-bold">
-              Studio
-            </span>
-          </div>
-        </Link>
-
-        {/* Desktop Menu */}
-        <div className="hidden lg:flex items-center gap-8">
-          {navLinks.map((link, i) => (
-            'items' in link ? (
-              <div key={i} className="relative group">
-                <button className="text-white hover:text-accent flex items-center gap-1 font-medium transition-colors cursor-pointer">
-                  {link.title} <ChevronDown size={16} className="group-hover:rotate-180 transition-transform" />
-                </button>
-                <div className="absolute top-full right-0 mt-2 w-48 bg-white rounded-xl shadow-xl overflow-hidden opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
-                  {link.items.map((item, j) => (
-                    <Link
-                      key={j}
-                      to={item.path}
-                      className="block px-4 py-3 text-sm text-neutral-800 hover:bg-neutral-100 transition-colors"
-                    >
-                      {item.label}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            ) : (
-              <Link
-                key={i}
-                to={link.path}
-                className="text-white hover:text-accent font-medium transition-colors"
-              >
-                {link.label}
-              </Link>
-            )
-          ))}
-        </div>
-
-        {/* Mobile Toggle */}
-        <button 
-          className="lg:hidden text-white p-2 hover:bg-white/10 rounded-lg transition-colors"
-          onClick={() => setIsOpen(!isOpen)}
+    <Link className="wordmark" to="/" aria-label="Bappa Art Studio home">
+      <svg aria-hidden="true" className="brand-filters" width="0" height="0">
+        <defs>
+          <filter id={id + '-ink'} colorInterpolationFilters="sRGB">
+            {/* Isolate the original dark drawing from the orange fill. */}
+            <feColorMatrix
+              type="matrix"
+              values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.9 0 0 2.38 0"
+            />
+            <feMorphology operator="dilate" radius="1" result="lines" />
+            <feFlood floodColor="currentColor" />
+            <feComposite in2="lines" operator="in" />
+          </filter>
+          <filter id={id + '-type'}>
+            <feMorphology
+              in="SourceAlpha"
+              operator="erode"
+              radius="2"
+              result="inside"
+            />
+            <feComposite
+              in="SourceAlpha"
+              in2="inside"
+              operator="out"
+              result="edges"
+            />
+            <feFlood floodColor="currentColor" />
+            <feComposite in2="edges" operator="in" />
+          </filter>
+        </defs>
+      </svg>
+      <span aria-hidden="true" className="brand-art">
+        <img
+          className="brand-type"
+          style={{ filter: 'url(#' + id + '-type)' }}
+          src="/media-v1/logo.webp"
+          alt=""
+          width="320"
+          height="320"
+        />
+        <img
+          className="brand-ink"
+          style={{ filter: 'url(#' + id + '-ink)' }}
+          src="/media-v1/logo.webp"
+          alt=""
+          width="320"
+          height="320"
+        />
+      </span>
+    </Link>
+  );
+}
+export default function Navbar(_: { transparent?: boolean }) {
+  const [open, setOpen] = useState('');
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const sync = () => setScrolled(window.scrollY > 16);
+    sync();
+    window.addEventListener('scroll', sync, { passive: true });
+    return () => window.removeEventListener('scroll', sync);
+  }, []);
+  const bar = useRef<HTMLDivElement>(null);
+  const location = useLocation();
+  useEffect(() => setOpen(''), [location]);
+  useEffect(() => {
+    function outside(e: PointerEvent) {
+      if (!bar.current?.contains(e.target as Node)) setOpen('');
+    }
+    document.addEventListener('pointerdown', outside);
+    return () => document.removeEventListener('pointerdown', outside);
+  }, []);
+  const toggle = (name: string) => setOpen(open === name ? '' : name);
+  return (
+    <div
+      ref={bar}
+      className={scrolled ? 'studio-nav is-scrolled' : 'studio-nav'}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') {
+          bar.current
+            ?.querySelector<HTMLButtonElement>('button[aria-expanded="true"]')
+            ?.focus();
+          setOpen('');
+        }
+      }}
+    >
+      <Wordmark />
+      <Procession />
+      <nav aria-label="Main" className="wide-links">
+        <NavLink to="/">Home</NavLink>
+        <NavLink to="/products">Collections</NavLink>
+        <NavLink to="/signature-crafting">Our Craft</NavLink>
+        <button
+          aria-expanded={open === 'studio'}
+          onClick={() => toggle('studio')}
         >
-          {isOpen ? <X size={28} /> : <Menu size={28} />}
+          The Studio <ChevronDown size={14} />
         </button>
-      </div>
-
-      {/* Mobile Menu */}
-      {isOpen && (
-        <div className="lg:hidden absolute top-full left-0 w-full bg-black/95 border-t border-white/10 p-6 animate-in fade-in slide-in-from-top-4">
-          <div className="flex flex-col gap-6">
-            {navLinks.map((link, i) => (
-              'items' in link ? (
-                <div key={i} className="flex flex-col gap-3">
-                  <span className="text-accent font-serif text-lg">{link.title}</span>
-                  {link.items.map((item, j) => (
-                    <Link
-                      key={j}
-                      to={item.path}
-                      onClick={() => setIsOpen(false)}
-                      className="text-white/80 hover:text-white pl-4"
-                    >
-                      {item.label}
-                    </Link>
-                  ))}
-                </div>
-              ) : (
-                <Link
-                  key={i}
-                  to={link.path}
-                  onClick={() => setIsOpen(false)}
-                  className="text-white text-xl font-serif"
-                >
-                  {link.label}
-                </Link>
-              )
+        {open === 'studio' && (
+          <div className="studio-pop">
+            {studio.map(([name, url]) => (
+              <Link key={url} to={'/' + url}>
+                {name}
+              </Link>
             ))}
           </div>
-        </div>
+        )}
+        <Link to="/contact">Contact</Link>
+      </nav>
+      <div className="nav-actions">
+        <button
+          aria-label="Search sculptures"
+          aria-expanded={open === 'search'}
+          onClick={() => toggle('search')}
+        >
+          <Search size={21} />
+        </button>
+        <Link to="/products?saved=1" aria-label="Saved sculptures">
+          <Heart size={21} />
+        </Link>
+        <Link className="studio-btn" to="/contact#commission-form">
+          Request a Quote <ArrowUpRight size={16} />
+        </Link>
+        <button
+          className="compact-menu"
+          aria-label="Menu"
+          aria-expanded={open === 'menu'}
+          onClick={() => toggle('menu')}
+        >
+          {open === 'menu' ? <X /> : <Menu />}
+        </button>
+      </div>
+      {open === 'search' && (
+        <form className="studio-pop" action="/products" role="search">
+          <input
+            autoFocus
+            required
+            name="q"
+            aria-label="Search collection"
+            placeholder="Search by deity, size or marble"
+          />
+          <button>
+            Search <Search size={17} />
+          </button>
+        </form>
       )}
-    </nav>
+      {open === 'menu' && (
+        <nav className="studio-pop">
+          <Link to="/products">Collections</Link>
+          <Link to="/signature-crafting">Our Craft</Link>
+          <Link to="/contact">Contact & enquiries</Link>
+          {studio.map(([name, url]) => (
+            <Link key={url} to={'/' + url}>
+              {name}
+            </Link>
+          ))}
+        </nav>
+      )}
+    </div>
   );
-};
-
-export default Navbar;
+}
