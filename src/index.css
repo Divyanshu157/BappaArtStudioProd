@@ -9,6 +9,12 @@
 }
 
 @layer base {
+  img {
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+    user-select: none;
+  }
+
   html,
   body {
     overflow-x: hidden;
@@ -56,7 +62,7 @@
     /* Background image + fine-grain texture */
     background-image:
       linear-gradient(180deg, rgba(255,252,246,0.35) 0%, rgba(255,252,246,0.15) 100%),
-      url("/assets/images/banner2.jpg"),
+      url("/media-v1/banner2.webp"),
       repeating-linear-gradient(135deg,
         rgba(0,0,0,0.05) 0px,
         rgba(0,0,0,0.05) 1px,

@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'motion/react';
-import { PRODUCTS } from '@/src/data';
+import { useCatalog, thumbnail, formatPrice } from '@/src/lib/catalog';
 import { ArrowLeft, CheckCircle2, Mail, Phone, MessageCircle, Share2, Calendar, MapPin, User, Shield, ArrowRight } from 'lucide-react';
 import Layout from '@/src/components/layout/Layout';
 import PageTransition from '@/src/components/layout/PageTransition';
@@ -10,7 +10,8 @@ import { Reveal } from '@/src/components/ui/Reveal';
 
 const ProductDetails = () => {
   const { slug } = useParams<{ slug: string }>();
-  const product = PRODUCTS.find(p => p.slug === slug);
+  const { products, loading, error } = useCatalog();
+  const product = products.find(p => p.slug === slug);
 
   const handleShare = () => {
     const shareData = {
@@ -32,22 +33,19 @@ const ProductDetails = () => {
     }
   };
 
-  const handleRequestQuote = () => {
-    const subject = encodeURIComponent(`Formal Quote Request: ${product?.title ?? 'Artwork'}`);
-    const body = encodeURIComponent(`Hello,%0D%0A%0D%0AI would like a formal quote for the following artwork:%0D%0A${product?.title ?? ''}%0D%0A${window.location.href}%0D%0A%0D%0APlease send pricing and delivery details.%0D%0A%0D%0AThank you.`);
-    window.location.href = `mailto:info@bappaartstudio.com?subject=${subject}&body=${body}`;
-  };
-
   const relatedProducts = useMemo(() => {
     if (!product) return [];
-    const others = PRODUCTS.filter(p => p.id !== product.id);
+    const others = products.filter(p => p.id !== product.id);
     for (let i = others.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [others[i], others[j]] = [others[j], others[i]];
     }
     return others.slice(0, 4);
-  }, [product?.id]);
+  }, [product, products]);
 
+  if (!product && (loading || error)) return <Layout><p className="py-52 text-center">
+    {loading ? "Loading artwork..." : "Unable to load artwork. Please refresh to retry."}
+  </p></Layout>;
   if (!product) return (
     <Layout>
       <div className="min-h-screen flex items-center justify-center">
@@ -77,10 +75,10 @@ const ProductDetails = () => {
               <link rel="canonical" href={`https://www.bappaartstudio.com/products/${product.slug}`} />
               <meta property="og:title" content={`${product.title} - Bappa Art Studio`} />
               <meta property="og:description" content={product.description} />
-              <meta property="og:image" content={`https://www.bappaartstudio.com${product.imageUrl}`} />
+              <meta property="og:image" content={new URL(product.imageUrl, "https://www.bappaartstudio.com").href} />
               <meta property="twitter:title" content={`${product.title} - Bappa Art Studio`} />
               <meta property="twitter:description" content={product.description} />
-              <meta property="twitter:image" content={`https://www.bappaartstudio.com${product.imageUrl}`} />
+              <meta property="twitter:image" content={new URL(product.imageUrl, "https://www.bappaartstudio.com").href} />
             </Helmet>
             <div className="relative z-10 min-h-[35vh] md:min-h-[45vh] max-w-7xl mx-auto px-6 flex flex-col justify-between py-16 md:py-20">
               <Link to="/products" className="inline-flex items-center gap-2 text-white/80 hover:text-white transition-colors font-bold group">
@@ -105,7 +103,7 @@ const ProductDetails = () => {
                   <Reveal direction="right">
                     <div className="rounded-[2.5rem] overflow-hidden shadow-2xl mb-6 border border-neutral-100 aspect-[4/5] lg:aspect-[3/4] max-h-[38rem]">
                       <img 
-                        src={product.imageUrl} 
+                        fetchPriority="high" src={product.imageUrl}
                         alt={product.title}
                         className="w-full h-full object-cover"
                       />
@@ -119,7 +117,7 @@ const ProductDetails = () => {
                             whileHover={{ y: -5 }}
                             className="aspect-square rounded-2xl overflow-hidden border-2 border-neutral-100 hover:border-accent cursor-pointer transition-all shadow-sm"
                           >
-                            <img src={related.imageUrl} alt={related.title} className="w-full h-full object-cover" />
+                            <img loading="lazy" src={thumbnail(related)} alt={related.title} className="w-full h-full object-cover" />
                           </motion.div>
                         </Link>
                       </Reveal>
@@ -133,7 +131,7 @@ const ProductDetails = () => {
                     <div>
                       <h3 className="text-sm font-bold text-accent uppercase tracking-[0.3em] mb-4">The Story</h3>
                       <p className="text-2xl text-neutral-700 leading-relaxed font-serif italic">
-                        "{product.story}"
+                        "{product.story || product.description}"
                       </p>
                     </div>
                   </Reveal>
@@ -152,14 +150,14 @@ const ProductDetails = () => {
                           <Shield size={14} />
                           <h4 className="text-[10px] uppercase tracking-wider font-bold">Materials</h4>
                         </div>
-                        <p className="font-bold text-lg">{product.materials}</p>
+                        <p className="font-bold text-lg">{product.materials || "On request"}</p>
                       </div>
                       <div className="space-y-1">
                         <div className="flex items-center gap-2 text-neutral-400 mb-1">
                           <Calendar size={14} />
                           <h4 className="text-[10px] uppercase tracking-wider font-bold">Year</h4>
                         </div>
-                        <p className="font-bold text-lg">{product.year}</p>
+                        <p className="font-bold text-lg">{product.year || "On request"}</p>
                       </div>
                       <div className="space-y-1">
                         <div className="flex items-center gap-2 text-neutral-400 mb-1">
@@ -171,7 +169,8 @@ const ProductDetails = () => {
                     </div>
                   </Reveal>
 
-                  <Reveal direction="left" delay={0.2}>
+                  {product.price != null && <p className="text-3xl font-bold">{formatPrice(product.price)}</p>}
+                  {!!product.features?.length && <Reveal direction="left" delay={0.2}>
                     <div>
                       <h3 className="text-sm font-bold text-accent uppercase tracking-[0.3em] mb-6">Key Highlights</h3>
                       <ul className="space-y-5">
@@ -185,7 +184,7 @@ const ProductDetails = () => {
                         ))}
                       </ul>
                     </div>
-                  </Reveal>
+                  </Reveal>}
 
                   <Reveal direction="left" delay={0.3}>
                     <div className="pt-8 space-y-4">
@@ -202,9 +201,9 @@ const ProductDetails = () => {
                           <Share2 size={20} /> Share
                         </button>
                       </div>
-                      <button onClick={handleRequestQuote} className="w-full py-6 rounded-2xl bg-neutral-900 text-white font-bold flex items-center justify-center gap-3 hover:bg-accent hover:text-black transition-all shadow-xl shadow-black/10">
+                      <Link to={`/contact?product=${encodeURIComponent(product.title)}#commission-form`} className="w-full py-6 rounded-2xl bg-neutral-900 text-white font-bold flex items-center justify-center gap-3 hover:bg-accent hover:text-black transition-all shadow-xl shadow-black/10">
                         <Mail size={20} /> Request Formal Quote
-                      </button>
+                      </Link>
                     </div>
                   </Reveal>
                 </div>

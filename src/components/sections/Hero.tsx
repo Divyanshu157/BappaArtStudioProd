@@ -1,3 +1,4 @@
+import { collectionImage } from "@/src/lib/media";
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Link } from 'react-router-dom';
@@ -6,20 +7,20 @@ import { cn } from '@/src/lib/utils';
 
 const slides = [
   {
-    desktopImage: "/assets/images/banner2.jpg",
-    mobileImage: "/assets/images/ganesh/g1.jpeg",
+    desktopImage: "/media-v1/banner2.webp",
+    mobileImage: collectionImage("ganesh/g1.webp"),
     title: "The Soul of Marble",
     subtitle: "Meticulously handcrafted using timeless techniques passed through generations."
   },
   {
-    desktopImage: "/assets/images/banner3.jpg",
-    mobileImage: "/assets/images/saraswati/s1.jpeg",
+    desktopImage: "/media-v1/banner3.webp",
+    mobileImage: collectionImage("saraswati/s1.webp"),
     title: "Bespoke Divine Creations",
     subtitle: "Tailored to your space and devotion, bringing spiritual energy to your home."
   },
   {
-    desktopImage: "/assets/images/mama.png",
-    mobileImage: "/assets/images/radha-krishna/rk1.jpeg",
+    desktopImage: "/media-v1/mama.webp",
+    mobileImage: collectionImage("radha-krishna/rk1.webp"),
     title: "Ancient Art Meets Modern Grace",
     subtitle: "Crafting divine sculptures for over five decades with unwavering devotion."
   }
@@ -28,7 +29,6 @@ const slides = [
 const Hero = () => {
   const [current, setCurrent] = useState(0);
   const [touchStart, setTouchStart] = useState<number | null>(null);
-  const [isMobile, setIsMobile] = useState(false);
 
   const next = () => setCurrent((prev) => (prev + 1) % slides.length);
   const prev = () => setCurrent((prev) => (prev - 1 + slides.length) % slides.length);
@@ -37,14 +37,6 @@ const Hero = () => {
   useEffect(() => {
     const timer = setInterval(next, 7000); // was 10000
     return () => clearInterval(timer);
-  }, []);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 768px)");
-    const apply = () => setIsMobile(mq.matches);
-    apply();
-    mq.addEventListener("change", apply);
-    return () => mq.removeEventListener("change", apply);
   }, []);
 
   const handleTouchStart = (e: React.TouchEvent) => {
@@ -81,15 +73,11 @@ const Hero = () => {
           transition={{ duration: 1.05, ease: "easeInOut" }}
           className="absolute inset-0"
         >
-          <div 
-            className={cn(
-              "absolute inset-0 bg-cover",
-              isMobile ? "bg-[position:center_top]" : "bg-center"
-            )}
-            style={{ backgroundImage: `url(${isMobile ? slides[current].mobileImage : slides[current].desktopImage})` }}
-            role="img"
-            aria-label={slides[current].title}
-          />
+          <picture>
+            <source media="(max-width: 768px)" srcSet={slides[current].mobileImage} />
+            <img src={slides[current].desktopImage} alt={slides[current].title}
+              fetchPriority="high" className="absolute inset-0 w-full h-full object-cover object-top md:object-center" />
+          </picture>
           <div className="absolute inset-0 bg-black/40" />
         </motion.div>
       </AnimatePresence>

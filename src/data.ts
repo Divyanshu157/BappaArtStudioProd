@@ -1,5 +1,7 @@
+import { collectionImage } from "@/src/lib/media";
 export interface Product {
-  id: number;
+  id: number | string;
+  price?: number;
   title: string;
   slug: string;
   imageUrl: string;
@@ -22,7 +24,7 @@ const RAW_PRODUCTS: Omit<Product, 'slug'>[] = [
   {
     id: 1,
     title: "Divine Ganesha",
-    imageUrl: "/assets/images/ganesh/g1.jpeg",
+    imageUrl: collectionImage("ganesh/g1.webp"),
     description: "Exquisite hand-carved Ganesha in pure Makrana marble, capturing the essence of wisdom and prosperity.",
     category: "Ganesha",
     dimensions: "24 in (H) x 12 in (W)",
@@ -34,7 +36,7 @@ const RAW_PRODUCTS: Omit<Product, 'slug'>[] = [
   {
     id: 2,
     title: "Ganesha Blessing",
-    imageUrl: "/assets/images/ganesh/g2.jpeg",
+    imageUrl: collectionImage("ganesh/g2.webp"),
     description: "A joyful Ganesha carving with raised trunk, designed to invite success and remove obstacles.",
     category: "Ganesha",
     dimensions: "20 in (H) x 14 in (W)",
@@ -46,7 +48,7 @@ const RAW_PRODUCTS: Omit<Product, 'slug'>[] = [
   {
     id: 3,
     title: "Ganesha Guardian",
-    imageUrl: "/assets/images/ganesh/g3.jpeg",
+    imageUrl: collectionImage("ganesh/g3.webp"),
     description: "A warm seated Ganesha icon with serene features, crafted to bring protection and harmony.",
     category: "Ganesha",
     dimensions: "22 in (H) x 13 in (W)",
@@ -58,7 +60,7 @@ const RAW_PRODUCTS: Omit<Product, 'slug'>[] = [
   {
     id: 4,
     title: "Ganesha Harmony",
-    imageUrl: "/assets/images/ganesh/g4.jpeg",
+    imageUrl: collectionImage("ganesh/g4.webp"),
     description: "A harmonious Ganesha carving with textured floral detailing, created for spiritual balance.",
     category: "Ganesha",
     dimensions: "26 in (H) x 15 in (W)",
@@ -70,7 +72,7 @@ const RAW_PRODUCTS: Omit<Product, 'slug'>[] = [
   {
     id: 5,
     title: "Ganesha Prosperity",
-    imageUrl: "/assets/images/ganesh/g5.jpeg",
+    imageUrl: collectionImage("ganesh/g5.webp"),
     description: "A beautifully balanced Ganesha form symbolizing prosperity, growth, and new beginnings.",
     category: "Ganesha",
     dimensions: "24 in (H) x 14 in (W)",
@@ -82,7 +84,7 @@ const RAW_PRODUCTS: Omit<Product, 'slug'>[] = [
   {
     id: 6,
     title: "Ganesha Joy",
-    imageUrl: "/assets/images/ganesh/g6.jpeg",
+    imageUrl: collectionImage("ganesh/g6.webp"),
     description: "An expressive Ganesha sculpture with joyful features, designed to uplift the home altar.",
     category: "Ganesha",
     dimensions: "23 in (H) x 13 in (W)",
@@ -94,7 +96,7 @@ const RAW_PRODUCTS: Omit<Product, 'slug'>[] = [
   {
     id: 7,
     title: "Ganesha Serenity",
-    imageUrl: "/assets/images/ganesh/g7.jpeg",
+    imageUrl: collectionImage("ganesh/g7.webp"),
     description: "A serene Ganesha figure sculpted with soft contours and quiet divinity.",
     category: "Ganesha",
     dimensions: "25 in (H) x 14 in (W)",
@@ -106,7 +108,7 @@ const RAW_PRODUCTS: Omit<Product, 'slug'>[] = [
   {
     id: 8,
     title: "Radha Krishna",
-    imageUrl: "/assets/images/radha-krishna/rk1.jpeg",
+    imageUrl: collectionImage("radha-krishna/rk1.webp"),
     description: "A divine representation of eternal love, carved in pristine white marble with delicate gold leaf work.",
     category: "Radha Krishna",
     dimensions: "36 in (H) x 24 in (W)",
@@ -118,7 +120,7 @@ const RAW_PRODUCTS: Omit<Product, 'slug'>[] = [
   {
     id: 9,
     title: "Radha Krishna Couple",
-    imageUrl: "/assets/images/radha-krishna/rk2.jpeg",
+    imageUrl: collectionImage("radha-krishna/rk2.webp"),
     description: "An intimate Radha Krishna composition carved to evoke devotion and love.",
     category: "Radha Krishna",
     dimensions: "28 in (H) x 18 in (W)",
@@ -130,7 +132,7 @@ const RAW_PRODUCTS: Omit<Product, 'slug'>[] = [
   {
     id: 10,
     title: "Krishna Melody",
-    imageUrl: "/assets/images/radha-krishna/rk3.jpeg",
+    imageUrl: collectionImage("radha-krishna/rk3.webp"),
     description: "A poetic Krishna sculpture celebrating music, devotion, and divine play.",
     category: "Radha Krishna",
     dimensions: "30 in (H) x 20 in (W)",
@@ -142,7 +144,7 @@ const RAW_PRODUCTS: Omit<Product, 'slug'>[] = [
   {
     id: 11,
     title: "Krishna Play",
-    imageUrl: "/assets/images/radha-krishna/rk4.jpeg",
+    imageUrl: collectionImage("radha-krishna/rk4.webp"),
     description: "A playful Krishna icon with expressive details, designed to bring joy and color.",
     category: "Radha Krishna",
     dimensions: "26 in (H) x 16 in (W)",
@@ -154,7 +156,7 @@ const RAW_PRODUCTS: Omit<Product, 'slug'>[] = [
   {
     id: 12,
     title: "Radha Krishna Devotion",
-    imageUrl: "/assets/images/radha-krishna/rk5.jpeg",
+    imageUrl: collectionImage("radha-krishna/rk5.webp"),
     description: "A devotional Radha Krishna pair carved with deep reverence and refined detail.",
     category: "Radha Krishna",
     dimensions: "32 in (H) x 22 in (W)",
@@ -166,7 +168,7 @@ const RAW_PRODUCTS: Omit<Product, 'slug'>[] = [
   {
     id: 13,
     title: "Radha Krishna Elegance",
-    imageUrl: "/assets/images/radha-krishna/rk6.jpeg",
+    imageUrl: collectionImage("radha-krishna/rk6.webp"),
     description: "An elegant Radha Krishna sculpture featuring delicate lines and serene grace.",
     category: "Radha Krishna",
     dimensions: "34 in (H) x 24 in (W)",
@@ -178,7 +180,7 @@ const RAW_PRODUCTS: Omit<Product, 'slug'>[] = [
   {
     id: 14,
     title: "Radha Krishna Celebration",
-    imageUrl: "/assets/images/radha-krishna/rk7.jpeg",
+    imageUrl: collectionImage("radha-krishna/rk7.webp"),
     description: "A celebratory depiction of Radha and Krishna embodying joy and spiritual bliss.",
     category: "Radha Krishna",
     dimensions: "30 in (H) x 20 in (W)",
@@ -190,7 +192,7 @@ const RAW_PRODUCTS: Omit<Product, 'slug'>[] = [
   {
     id: 15,
     title: "Shiva Lingam",
-    imageUrl: "/assets/images/shiva/m1.jpeg",
+    imageUrl: collectionImage("shiva/m1.webp"),
     description: "Abstract representation of Lord Shiva, carved from sacred Narmada stone with a polished finish.",
     category: "Shiva",
     dimensions: "12 in (H) x 10 in (W)",
@@ -202,7 +204,7 @@ const RAW_PRODUCTS: Omit<Product, 'slug'>[] = [
   {
     id: 16,
     title: "Krishna Divine",
-    imageUrl: "/assets/images/krishna/krishna.png",
+    imageUrl: collectionImage("krishna/krishna.webp"),
     description: "A striking Krishna portrait celebrating devotion, music, and spiritual beauty.",
     category: "Krishna",
     dimensions: "28 in (H) x 18 in (W)",
@@ -214,7 +216,7 @@ const RAW_PRODUCTS: Omit<Product, 'slug'>[] = [
   {
     id: 17,
     title: "Ram Darbar",
-    imageUrl: "/assets/images/ram/r1.jpeg",
+    imageUrl: collectionImage("ram/r1.webp"),
     description: "Complete set of Lord Ram, Sita, Laxman, and Hanuman, carved with royal elegance.",
     category: "Ram",
     dimensions: "36 in (H) x 48 in (W)",
@@ -226,7 +228,7 @@ const RAW_PRODUCTS: Omit<Product, 'slug'>[] = [
   {
     id: 18,
     title: "Ram Lalla",
-    imageUrl: "/assets/images/ram/r2.jpeg",
+    imageUrl: collectionImage("ram/r2.webp"),
     description: "A dignified depiction of Lord Ram, symbolizing strength, righteousness, and devotion.",
     category: "Ram",
     dimensions: "30 in (H) x 18 in (W)",
@@ -238,7 +240,7 @@ const RAW_PRODUCTS: Omit<Product, 'slug'>[] = [
   {
     id: 19,
     title: "Ram Victory",
-    imageUrl: "/assets/images/ram/r3.jpeg",
+    imageUrl: collectionImage("ram/r3.webp"),
     description: "A bold Ram sculpture celebrating dharma, courage, and righteous leadership.",
     category: "Ram",
     dimensions: "32 in (H) x 20 in (W)",
@@ -250,7 +252,7 @@ const RAW_PRODUCTS: Omit<Product, 'slug'>[] = [
   {
     id: 20,
     title: "Durga Maa",
-    imageUrl: "/assets/images/durga/d1.jpeg",
+    imageUrl: collectionImage("durga/d1.webp"),
     description: "Majestic sculpture of Goddess Durga on her lion, representing the victory of good over evil.",
     category: "Durga",
     dimensions: "40 in (H) x 30 in (W)",
@@ -262,7 +264,7 @@ const RAW_PRODUCTS: Omit<Product, 'slug'>[] = [
   {
     id: 21,
     title: "Durga Shakti",
-    imageUrl: "/assets/images/durga/d5.jpeg",
+    imageUrl: collectionImage("durga/d5.webp"),
     description: "A powerful Durga portrait conveying strength, protection and divine courage.",
     category: "Durga",
     dimensions: "32 in (H) x 22 in (W)",
@@ -274,7 +276,7 @@ const RAW_PRODUCTS: Omit<Product, 'slug'>[] = [
   {
     id: 22,
     title: "Durga Triumph",
-    imageUrl: "/assets/images/durga/d6.jpeg",
+    imageUrl: collectionImage("durga/d6.webp"),
     description: "A triumphant Durga sculpture celebrating the victory of divine power over darkness.",
     category: "Durga",
     dimensions: "34 in (H) x 24 in (W)",
@@ -286,7 +288,7 @@ const RAW_PRODUCTS: Omit<Product, 'slug'>[] = [
   {
     id: 23,
     title: "Saraswati Idol",
-    imageUrl: "/assets/images/saraswati/s1.jpeg",
+    imageUrl: collectionImage("saraswati/s1.webp"),
     description: "Elegant carving of Goddess Saraswati with her Veena, symbolizing knowledge and the arts.",
     category: "Saraswati",
     dimensions: "24 in (H) x 16 in (W)",
@@ -298,7 +300,7 @@ const RAW_PRODUCTS: Omit<Product, 'slug'>[] = [
   {
     id: 24,
     title: "Saraswati Melody",
-    imageUrl: "/assets/images/saraswati/s2.jpeg",
+    imageUrl: collectionImage("saraswati/s2.webp"),
     description: "A graceful Saraswati carving with musical attributes, celebrating knowledge and art.",
     category: "Saraswati",
     dimensions: "22 in (H) x 14 in (W)",

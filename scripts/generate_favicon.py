@@ -1,6 +1,6 @@
 from PIL import Image
 
-logo_path = 'public/assets/images/logo.png'
+logo_path = 'originals/logo.png'
 icon_path = 'public/favicon.ico'
 img = Image.open(logo_path)
 sz = max(img.width, img.height)

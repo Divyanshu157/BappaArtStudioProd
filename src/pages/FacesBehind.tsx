@@ -10,19 +10,19 @@ const FacesBehind = () => {
     {
       name: "Chandra Prakash Sharma",
       role: "Chief Sculptor & Founder",
-      image: "/assets/images/banner2.jpg",
+      image: "/media-v1/banner2.webp",
       desc: "With over 30 years of experience, Chandra Prakash ji is the visionary behind Bappa Art Studio. He sculpts each murti with divine precision and heartfelt devotion, ensuring every piece carries a soul."
     },
     {
       name: "Priyanshu Sharma",
       role: "Lead Painter & Detailer",
-      image: "/assets/images/Priyanshu.png",
+      image: "/media-v1/Priyanshu.webp",
       desc: "Priyanshu specializes in traditional colors and intricate detailing. He transforms raw marble sculptures into vibrant expressions of divinity, bringing life to the eyes and grace to the form."
     },
     {
       name: "Divyanshu Sharma",
       role: "Finishing Specialist & Operations",
-      image: "/assets/images/Divyanshu.png",
+      image: "/media-v1/Divyanshu.webp",
       desc: "From the final polish to ensuring the studio's legacy reaches the world, Divyanshu manages the delicate balance between ancient craft and modern presentation. He ensures each moorti is pristine."
     }
   ];
@@ -33,7 +33,7 @@ const FacesBehind = () => {
         <div className="min-h-screen flex flex-col bg-neutral-50">
           {/* Hero Section */}
           <section className="relative min-h-[60vh] flex items-center justify-center text-center px-6 bg-neutral-900 pt-32 pb-12">
-            <div className="absolute inset-0 bg-[url('/assets/images/banner3.jpg')] bg-cover bg-center" />
+            <div className="absolute inset-0 bg-[url('/media-v1/banner3.webp')] bg-cover bg-center" />
             <div className="absolute inset-0 bg-black/60 backdrop-blur-[1px]" />
             <div className="relative z-10 max-w-4xl">
               <Reveal>
@@ -110,7 +110,7 @@ const FacesBehind = () => {
               <Reveal direction="left">
                 <div className="order-1 lg:order-2 relative">
                   <div className="rounded-[3rem] overflow-hidden shadow-2xl">
-                    <img src="/assets/images/banner2.jpg" alt="Studio Culture" className="w-full h-full object-cover" />
+                    <img src="/media-v1/banner2.webp" alt="Studio Culture" className="w-full h-full object-cover" />
                   </div>
                   <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-accent/10 rounded-full blur-3xl -z-10" />
                 </div>

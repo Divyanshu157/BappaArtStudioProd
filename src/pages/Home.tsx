@@ -1,7 +1,8 @@
+import { collectionImage } from "@/src/lib/media";
 import React, { useMemo, useState, useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
 import Hero from '@/src/components/sections/Hero';
-import { PRODUCTS } from '@/src/data';
+import { useCatalog, thumbnail } from '@/src/lib/catalog';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Star, Shield, Hammer, Sparkles, Quote, CheckCircle2, Globe, Zap, Users, Truck, HelpCircle, Award } from 'lucide-react';
 import Layout from '@/src/components/layout/Layout';
@@ -9,13 +10,32 @@ import PageTransition from '@/src/components/layout/PageTransition';
 import { Reveal } from '@/src/components/ui/Reveal';
 import { Helmet } from 'react-helmet-async';
 
+const descriptions = new Map([
+  ["Ganesha", "Remover of obstacles, prosperity, and new beginnings"],
+  ["Radha Krishna", "Divine love, eternal devotion, and celestial romance"],
+  ["Shiva", "Meditation, transformation, and cosmic consciousness"],
+  ["Ram", "Dharma, righteousness, and divine leadership"],
+  ["Durga", "Goddess of strength, protection, and victory"],
+  ["Saraswati", "Wisdom, knowledge, music, and creative arts"],
+]);
+
 const Home = () => {
   const [currentTestimonial, setCurrentTestimonial] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const testimonialsRef = useRef<HTMLDivElement | null>(null);
+  const { products, categories } = useCatalog();
+  const collections = categories.map(name => {
+    const pieces = products.filter(p => p.category === name);
+    return {
+      name,
+      image: thumbnail(pieces[0]),
+      desc: descriptions.get(name) || pieces[0].title,
+      count: pieces.length + (pieces.length === 1 ? ' Design' : ' Designs')
+    };
+  });
   const featuredProducts = useMemo(() => {
-    return [...PRODUCTS].sort(() => Math.random() - 0.5).slice(0, 4);
-  }, []);
+    return [...products].sort(() => Math.random() - 0.5).slice(0, 4);
+  }, [products]);
 
   useEffect(() => {
     if (isPaused) return;
@@ -92,45 +112,8 @@ const Home = () => {
               <div className="relative">
                 {/* Scrollable container */}
                 <div className="flex items-stretch gap-4 overflow-x-auto overflow-y-hidden pb-4 px-4 scrollbar-hide snap-x snap-mandatory overscroll-x-contain">
-                  {[
-                    { 
-                      name: "Ganesha", 
-                      desc: "Remover of obstacles, prosperity, and new beginnings", 
-                      count: "7+ Designs",
-                      image: "/assets/images/ganesh/g1.jpeg"
-                    },
-                    { 
-                      name: "Radha Krishna", 
-                      desc: "Divine love, eternal devotion, and celestial romance", 
-                      count: "7+ Designs",
-                      image: "/assets/images/radha-krishna/rk1.jpeg"
-                    },
-                    { 
-                      name: "Shiva", 
-                      desc: "Meditation, transformation, and cosmic consciousness", 
-                      count: "1+ Designs",
-                      image: "/assets/images/shiva/m1.jpeg"
-                    },
-                    { 
-                      name: "Ram", 
-                      desc: "Dharma, righteousness, and divine leadership", 
-                      count: "3+ Designs",
-                      image: "/assets/images/ram/r1.jpeg"
-                    },
-                    { 
-                      name: "Durga", 
-                      desc: "Goddess of strength, protection, and victory", 
-                      count: "3+ Designs",
-                      image: "/assets/images/durga/d1.jpeg"
-                    },
-                    { 
-                      name: "Saraswati", 
-                      desc: "Wisdom, knowledge, music, and creative arts", 
-                      count: "2+ Designs",
-                      image: "/assets/images/saraswati/s1.jpeg"
-                    }
-                  ].map((cat, i) => (
-                    <Reveal key={i} delay={i * 0.08}>
+                  {collections.map((cat, i) => (
+                    <Reveal key={cat.name} delay={Math.min(i, 5) * 0.08}>
                       <Link 
                         to={`/products?category=${encodeURIComponent(cat.name)}`}
                         className="group relative flex-shrink-0 snap-center overflow-hidden rounded-[2rem] bg-white border border-neutral-100 hover:border-accent transition-all duration-300 shadow-sm hover:shadow-xl w-[78vw] max-w-[320px] md:w-80 flex flex-col"
@@ -206,7 +189,7 @@ const Home = () => {
                     >
                       <div className="aspect-[4/5] overflow-hidden">
                         <img 
-                          src={product.imageUrl} 
+                          src={thumbnail(product)}
                           alt={`${product.title} - ${product.category} marble sculpture`}
                           loading="lazy"
                           className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
@@ -235,7 +218,7 @@ const Home = () => {
               aria-hidden="true"
               style={{
                 backgroundImage:
-                  "linear-gradient(180deg, rgba(252,163,17,0.22) 0%, rgba(255,255,255,0.65) 55%, rgba(255,255,255,0.80) 100%), url('/assets/images/Priyanshu.png'), url('/assets/images/ganesh/g1.jpeg')",
+                  "linear-gradient(180deg, rgba(252,163,17,0.22) 0%, rgba(255,255,255,0.65) 55%, rgba(255,255,255,0.80) 100%), url('/media-v1/Priyanshu.webp')",
                 backgroundSize: "cover, cover, cover",
                 backgroundPosition: "center, 20% 30%, 75% 25%",
                 backgroundRepeat: "no-repeat, no-repeat, no-repeat",
@@ -248,7 +231,7 @@ const Home = () => {
                 <div className="relative">
                   <div className="relative z-10 rounded-[3rem] overflow-hidden shadow-2xl w-[90%] max-w-[40rem] h-[34rem] mx-auto">
                     <img 
-                      src="/assets/images/Priyanshu.png" 
+                      src="/media-v1/Priyanshu.webp"
                       alt="Master craftsman sculpting marble at Bappa Art Studio workshop"
                       loading="lazy"
                       className="w-full h-full object-cover"
@@ -439,7 +422,7 @@ const Home = () => {
               aria-hidden="true"
               style={{
                 backgroundImage:
-                  "linear-gradient(180deg, rgba(252,163,17,0.25) 0%, rgba(255,255,255,0.55) 60%, rgba(255,255,255,0.78) 100%), url('/assets/images/banner3.jpg'), url('/assets/images/shiva/m1.jpeg')",
+                  "linear-gradient(180deg, rgba(252,163,17,0.25) 0%, rgba(255,255,255,0.55) 60%, rgba(255,255,255,0.78) 100%), url('/media-v1/banner3.webp')",
                 backgroundSize: "cover, cover, cover",
                 backgroundPosition: "center, center, 70% 35%",
                 backgroundRepeat: "no-repeat, no-repeat, no-repeat",
@@ -582,7 +565,7 @@ const Home = () => {
               aria-hidden="true"
               style={{
                 backgroundImage:
-                  "linear-gradient(180deg, rgba(252,163,17,0.28) 0%, rgba(0,0,0,0.14) 100%), url('/assets/images/ganesh/g2.jpeg'), url('/assets/images/radha-krishna/rk2.jpeg')",
+                  `linear-gradient(180deg, rgba(252,163,17,0.28) 0%, rgba(0,0,0,0.14) 100%), url('${collectionImage("ganesh/g2-small.webp")}'), url('${collectionImage("radha-krishna/rk2-small.webp")}')`,
                 backgroundSize: "cover, cover, cover",
                 backgroundPosition: "center, 15% 35%, 85% 35%",
                 backgroundRepeat: "no-repeat, no-repeat, no-repeat",

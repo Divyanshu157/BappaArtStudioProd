@@ -6,3 +6,6 @@ coverage/
 *.log
 .env*
 !.env.example
+
+public/media-v1/
+.gallery-upload/

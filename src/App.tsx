@@ -3,25 +3,27 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-route
 import { AnimatePresence } from 'motion/react';
 import { HelmetProvider } from 'react-helmet-async';
 import Home from '@/src/pages/Home';
-import Products from '@/src/pages/Products';
-import ProductDetails from '@/src/pages/ProductDetails';
-import VisionValues from '@/src/pages/VisionValues';
-import FacesBehind from '@/src/pages/FacesBehind';
-import WhyWeExist from '@/src/pages/WhyWeExist';
-import WhereWereGoing from '@/src/pages/WhereWereGoing';
-import SignatureCrafting from '@/src/pages/SignatureCrafting';
-import HeritageRestoration from '@/src/pages/HeritageRestoration';
-import CareMaintenance from '@/src/pages/CareMaintenance';
-import FAQ from '@/src/pages/FAQ';
-import Testimonials from '@/src/pages/Testimonials';
-import Contact from '@/src/pages/Contact';
+const Products = React.lazy(() => import('./pages/Products'));
+const ProductDetails = React.lazy(() => import('./pages/ProductDetails'));
+const VisionValues = React.lazy(() => import('./pages/VisionValues'));
+const FacesBehind = React.lazy(() => import('./pages/FacesBehind'));
+const WhyWeExist = React.lazy(() => import('./pages/WhyWeExist'));
+const WhereWereGoing = React.lazy(() => import('./pages/WhereWereGoing'));
+const SignatureCrafting = React.lazy(() => import('./pages/SignatureCrafting'));
+const HeritageRestoration = React.lazy(() => import('./pages/HeritageRestoration'));
+const CareMaintenance = React.lazy(() => import('./pages/CareMaintenance'));
+const FAQ = React.lazy(() => import('./pages/FAQ'));
+const Testimonials = React.lazy(() => import('./pages/Testimonials'));
+const Contact = React.lazy(() => import('./pages/Contact'));
+
+const Admin = React.lazy(() => import('./pages/Admin'));
 
 function ScrollToTop() {
   const location = useLocation();
 
   useEffect(() => {
     if (location.hash) {
-      const element = document.querySelector(location.hash);
+      const element = document.getElementById(location.hash.slice(1));
       if (element) {
         window.requestAnimationFrame(() => {
           element.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -45,6 +47,7 @@ function AnimatedRoutes() {
     <AnimatePresence mode="wait">
       {/* @ts-ignore */}
       <Routes location={location} key={location.pathname}>
+        <Route path="/admin" element={<Admin />} />
         <Route path="/" element={<Home />} />
         <Route path="/products" element={<Products />} />
         <Route path="/products/:slug" element={<ProductDetails />} />
@@ -68,7 +71,9 @@ export default function App() {
     <HelmetProvider>
       <Router>
         <ScrollToTop />
-        <AnimatedRoutes />
+        <React.Suspense fallback={<p role="status" className="p-12 text-center">Loading...</p>}>
+          <AnimatedRoutes />
+        </React.Suspense>
       </Router>
     </HelmetProvider>
   );

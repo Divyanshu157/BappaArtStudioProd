@@ -1,6 +1,6 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { PRODUCTS } from '@/src/data';
+import { useCatalog, thumbnail, formatPrice } from '@/src/lib/catalog';
 import { Link, useSearchParams } from 'react-router-dom';
 import { ArrowRight, Filter, Search } from 'lucide-react';
 import { cn } from '@/src/lib/utils';
@@ -10,25 +10,15 @@ import { Reveal } from '@/src/components/ui/Reveal';
 
 const Products = () => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const [activeCategory, setActiveCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
+  const { products, categories, loading, error } = useCatalog();
+  const activeCategory = searchParams.get("category") || "All";
 
-  const categories = ["All", "Ganesha", "Radha Krishna", "Krishna", "Hanuman", "Shiva", "Durga", "Ram", "Saraswati", "Sai Baba", "Laxmi", "Vishnu", "Kartikeya", "Temple", "Abstract", "Portrait"];
-
-  useEffect(() => {
-    const urlCategory = searchParams.get("category");
-    if (!urlCategory) return;
-    if (categories.includes(urlCategory)) setActiveCategory(urlCategory);
-  }, [searchParams]);
-
-  const shuffledProducts = useMemo(() => {
-    return [...PRODUCTS].sort(() => Math.random() - 0.5);
-  }, []);
-
-  const filteredProducts = shuffledProducts.filter(p => {
+  const query = searchQuery.trim().toLowerCase();
+  const filteredProducts = products.filter(p => {
     const matchesCategory = activeCategory === "All" || p.category === activeCategory;
-    const matchesSearch = p.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
-                         p.description.toLowerCase().includes(searchQuery.toLowerCase());
+    const matchesSearch = [p.title, p.description, p.category, p.dimensions]
+      .some(value => value?.toLowerCase().includes(query));
     return matchesCategory && matchesSearch;
   });
 
@@ -38,7 +28,7 @@ const Products = () => {
         <div className="min-h-screen bg-neutral-50 flex flex-col">
           {/* Header Section */}
           <section className="relative min-h-[30vh] flex items-center justify-center text-center px-6 bg-neutral-900 pt-24 pb-8">
-            <div className="absolute inset-0 bg-[url('/assets/images/banner2.jpg')] bg-cover bg-center" />
+            <div className="absolute inset-0 bg-[url('/media-v1/banner2.webp')] bg-cover bg-center" />
             <div className="absolute inset-0 bg-black/70 backdrop-blur-[2px]" />
             <div className="relative z-10 max-w-4xl">
               <Reveal>
@@ -57,11 +47,10 @@ const Products = () => {
               <Reveal>
                 <div className="bg-white p-4 md:p-6 rounded-[2rem] shadow-xl shadow-neutral-200/50 border border-neutral-100 flex flex-col lg:flex-row gap-6 items-center justify-between">
                   <div className="flex flex-wrap gap-3 justify-center lg:justify-start">
-                    {categories.map((cat) => (
+                    {["All", ...categories].map((cat) => (
                       <button 
                         key={cat}
                         onClick={() => {
-                          setActiveCategory(cat);
                           setSearchParams((prev) => {
                             const next = new URLSearchParams(prev);
                             if (cat === "All") next.delete("category");
@@ -81,11 +70,12 @@ const Products = () => {
                     ))}
                   </div>
                   
-                  <div className="relative w-full lg:w-96">
+                  <div className="relative w-full lg:w-80 shrink-0">
                     <Search className="absolute left-6 top-1/2 -translate-y-1/2 text-neutral-400" size={20} />
                     <input 
                       type="text"
-                      placeholder="Search masterpieces..."
+                      aria-label="Search by product, category or size"
+                      placeholder="Name, category or size"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       className="w-full pl-14 pr-8 py-4 rounded-full bg-neutral-50 border border-neutral-100 focus:border-accent focus:bg-white outline-none transition-all font-medium"
@@ -125,7 +115,7 @@ const Products = () => {
                         >
                           <div className="aspect-square overflow-hidden relative">
                             <img 
-                              src={product.imageUrl} 
+                              loading="lazy" decoding="async" src={thumbnail(product)}
                               alt={product.title}
                               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                             />
@@ -142,6 +132,7 @@ const Products = () => {
                               </span>
                             </div>
                           </div>
+                          {product.price != null && <p className="p-3 font-bold">{formatPrice(product.price)} &middot; {product.dimensions}</p>}
                         </motion.div>
                       </Link>
                     ))}
@@ -149,7 +140,9 @@ const Products = () => {
                 </motion.div>
               </div>
 
-              {filteredProducts.length === 0 && (
+              {loading && <p role="status" className="text-center">Loading latest pieces...</p>}
+              {error && <p role="alert" className="text-center">The gallery could not load. <button className="underline" onClick={() => location.reload()}>Retry</button></p>}
+              {!loading && !error && filteredProducts.length === 0 && (
                 <motion.div 
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
@@ -160,7 +153,7 @@ const Products = () => {
                   </div>
                   <h3 className="text-2xl font-bold text-neutral-400 italic">No masterpieces found matching your criteria.</h3>
                   <button 
-                    onClick={() => {setActiveCategory("All"); setSearchQuery("");}}
+                    onClick={() => {setSearchParams({}); setSearchQuery("");}}
                     className="mt-8 text-accent font-bold hover:underline"
                   >
                     Clear all filters

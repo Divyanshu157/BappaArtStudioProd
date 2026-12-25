@@ -60,7 +60,7 @@ const Navbar: React.FC<NavbarProps> = ({ transparent = false }) => {
       <div className="max-w-7xl mx-auto flex justify-between items-center">
         <Link to="/" className="flex items-center gap-4 group">
           <img 
-            src="/assets/images/logo.png" 
+            src="/media-v1/logo.webp"
             alt="Bappa Art Studio Logo"
             className="h-15 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
           />
