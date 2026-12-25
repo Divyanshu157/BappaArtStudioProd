@@ -6,17 +6,19 @@ import { bucket, configured, url, key } from '../lib/media';
 import type { Product } from '../data';
 import { useCatalog, thumbnail, formatPrice } from '../lib/catalog';
 import { ArrowRight, ArrowUpRight, CheckCircle2, ChevronDown, ImagePlus, LayoutGrid, List,
-  LockKeyhole, LogOut, PackageOpen, Plus, RefreshCw, RotateCcw, Search, SlidersHorizontal, Trash2, X } from 'lucide-react';
+  LogOut, PackageOpen, Plus, RefreshCw, RotateCcw, Search, SlidersHorizontal, Trash2, X } from 'lucide-react';
+import Navbar from '../components/layout/Navbar';
+import StudioLoader from '../components/ui/StudioLoader';
 import './Admin.css';
 import { encode } from '../lib/encode';
 
 const db = configured ? createClient(url, key, {auth:{flowType:'pkce'}}) : null;
 
 const wrap = 'max-w-[1264px] mx-auto px-4 sm:px-7 lg:px-10';
-const primary = 'inline-flex items-center justify-center gap-2 min-h-12 rounded-xl bg-[#ffb53d] px-5 text-sm font-bold text-stone-950 shadow-sm hover:bg-[#ffbf55]';
-const secondary = 'min-h-12 rounded-xl border border-stone-300 px-4 text-sm font-semibold hover:bg-stone-50';
+const primary = 'studio-btn min-h-12';
+const secondary = 'min-h-12 rounded-sm border border-stone-300 px-4 text-sm font-semibold hover:bg-stone-50';
 const iconButton = 'inline-flex min-w-11 min-h-11 shrink-0 items-center justify-center rounded-[10px] hover:bg-stone-100';
-const control = 'min-w-0 min-h-12 rounded-xl bg-white border border-stone-300 shadow-xs text-base sm:text-sm font-normal placeholder:text-stone-500';
+const control = 'min-w-0 min-h-12 rounded-sm bg-white border border-stone-300 shadow-xs text-base sm:text-sm font-normal placeholder:text-stone-500';
 const input = control + ' block mt-1.5 px-3 py-3 w-full';
 
 export default function Admin() {
@@ -70,46 +72,37 @@ export default function Admin() {
     }});
     if (error) setAccess('error');
   }
-  return <main className="studio-admin min-h-dvh bg-[#f8f7f4] text-[#25241f]">
+  return <div className="studio-admin min-h-dvh flex flex-col">
     <Helmet><title>Product catalog | Bappa Art Studio</title><meta name="robots" content="noindex,nofollow" /></Helmet>
-    <header className="bg-[#20211f] text-white">
-      <div className={wrap + ' flex min-h-16 sm:min-h-20 items-center justify-between gap-2'}>
-        <Link to="/" className="flex items-center gap-2.5 sm:gap-3">
-          <svg viewBox="0 0 48 44" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true" className="w-9 sm:w-11 text-[#f8bd5e]">
-            <path d="M24 35C10 22 19 10 24 4c5 6 14 18 0 31Z"/>
-            <path d="M24 35C11 34 6 21 7 12c5 1 8 3 10 6m7 17c13-1 18-14 17-23-5 1-8 3-10 6"/>
-            <path d="M24 35C11 40 4 31 2 23l8 2m14 10c13 5 20-4 22-12l-8 2M16 40h16"/>
-          </svg>
-          <span className="font-serif text-lg sm:text-2xl leading-tight tracking-tight">Bappa Art Studio</span>
-          <span className="hidden sm:block border-l border-white/20 ml-2 pl-5 uppercase text-[11px] font-semibold tracking-[.18em] text-[#f5c878]">Admin</span>
+    <header><Navbar /></header>
+    {email && <div className="border-b border-stone-300/60">
+      <div className={wrap + ' flex items-center gap-3 sm:gap-6 text-sm py-1'}>
+        <Link to="/products" className="inline-flex items-center gap-1 min-h-11 hover:underline">
+          View gallery <ArrowUpRight size={16}/>
         </Link>
-        <div className="flex items-center gap-1 sm:gap-5">
-          <Link to="/products" aria-label="View gallery" title="View gallery" className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 text-sm hover:text-amber-300">
-            <span className="hidden sm:inline">View gallery</span><ArrowUpRight size={18}/>
-          </Link>
-          {email && <div className="flex items-center sm:gap-4 sm:border-l border-white/20 sm:pl-5">
-            <span className="hidden md:block max-w-56 truncate text-sm text-stone-300" title={email}>{email}</span>
-            <button className="inline-flex items-center justify-center gap-2 min-h-11 min-w-11 text-sm hover:text-amber-300" aria-label={'Sign out of ' + email} title={'Sign out of ' + email}
-              onClick={() => db.auth.signOut({scope:'local'})}><LogOut size={18}/><span className="hidden lg:inline">Sign out</span></button>
-          </div>}
-        </div>
+        <span className="ml-auto min-w-0 truncate text-stone-600 hidden sm:block" title={email}>{email}</span>
+        <button className="ml-auto sm:ml-0 inline-flex items-center gap-2 min-h-11 hover:underline"
+          aria-label={'Sign out of ' + email} onClick={() => db.auth.signOut({scope:'local'})}>
+          <LogOut size={16}/> Sign out
+        </button>
       </div>
-    </header>
-    {access === 'admin' ? <Workspace key={email}/> :
-      <section className="px-5 py-12 sm:py-24">
-        <div className="mx-auto max-w-md rounded-3xl border border-stone-200 bg-white p-7 sm:p-10 shadow-sm text-center space-y-5">
-          <div className="mx-auto grid size-14 place-items-center rounded-full bg-amber-50 text-amber-800"><LockKeyhole size={24}/></div>
-          <h1 className="font-serif text-3xl">Studio access</h1>
+    </div>}
+    <main className="flex flex-col grow">
+    {access === 'checking' ? <StudioLoader page /> : access === 'admin' ? <Workspace key={email}/> :
+      <section className="admin-access grow grid items-center">
+        <div className="admin-panel">
+          <p className="eyebrow">Studio administration</p>
+          <h1 className="font-serif">Studio access</h1>
           {access === 'offline' && <><p>Google sign-in is not enabled yet.</p>
             {configured && <button className={primary} onClick={() => setRefresh(previous => previous + 1)}>Check again</button>}</>}
-          {access === 'checking' && <p role="status">Checking access…</p>}
           {access === 'login' && <><p className="text-stone-600">Use your approved Google account to manage the studio catalog.</p>
             <button className={primary + ' w-full'} onClick={login}>Sign in with Google <ArrowRight size={18}/></button></>}
           {access === 'denied' && <p role="alert">This account has no studio access. Sign out to switch accounts.</p>}
           {access === 'error' && <p role="alert">Unable to verify access. <button className="underline" onClick={() => location.reload()}>Retry</button></p>}
         </div>
       </section>}
-  </main>;
+    </main>
+  </div>;
 }
 
 type Catalog = ReturnType<typeof useCatalog>;
@@ -122,6 +115,7 @@ function Workspace() {
   return <div className={wrap + ' py-6 sm:py-10 lg:py-12'}>
     <div className="flex flex-wrap justify-between gap-4 items-center mb-6 sm:mb-9">
       <div>
+        <p className="eyebrow">Studio administration</p>
         <h1 className="font-serif text-[clamp(1.85rem,4vw,2.85rem)] font-semibold tracking-tight leading-tight">Product catalog</h1>
         <p className="mt-1.5 text-sm text-stone-600">
           {catalog.loading ? 'Updating catalog…' : catalog.error ? 'Catalog unavailable' :
@@ -214,7 +208,7 @@ function Publish({editor, catalog, onPublished}: {
         <fieldset disabled={busy} className="min-w-0 grid grid-cols-1 md:grid-cols-[240px_minmax(0,1fr)] gap-5 md:gap-7 p-5 sm:p-7 text-sm font-semibold">
           <div className="min-w-0">
             <label className="block">Product photo
-              <span className="relative mt-2 flex flex-col items-center justify-center text-center overflow-hidden rounded-2xl border border-dashed border-stone-400 bg-stone-50 hover:border-amber-600 focus-within:ring-2 focus-within:ring-amber-500 p-3 h-40 md:h-72 cursor-pointer">
+              <span className="relative mt-2 flex flex-col items-center justify-center text-center overflow-hidden rounded-2xl border border-dashed border-stone-400 bg-stone-50 hover:border-[var(--metal)] focus-within:ring-2 focus-within:ring-[var(--metal)] p-3 h-40 md:h-72 cursor-pointer">
                 <input required type="file" name="photo" accept="image/jpeg,image/png,image/webp"
                   className="absolute inset-0 opacity-0 w-full h-full cursor-pointer z-10" onChange={e => {
                     const file = e.target.files?.[0];
@@ -226,7 +220,7 @@ function Publish({editor, catalog, onPublished}: {
                   <img className="absolute inset-0 w-full h-full object-contain" src={preview} alt="Selected sculpture"/>
                   <span className="absolute bottom-3 bg-white rounded-full px-4 py-2 shadow-sm">Change photo</span>
                 </> : <>
-                  <span className="rounded-full bg-[#fceacb] text-amber-900 p-3 mb-2"><ImagePlus size={22}/></span>
+                  <span className="rounded-full bg-[var(--gold)] text-amber-900 p-3 mb-2"><ImagePlus size={22}/></span>
                   Choose photo
                   <span className="font-normal text-xs text-stone-500 mt-1.5">JPEG, PNG or WebP · Max 20 MB</span>
                 </>}
@@ -239,7 +233,7 @@ function Publish({editor, catalog, onPublished}: {
             <div>
               <div className="flex flex-wrap gap-2 items-center justify-between">
                 <label htmlFor="product-category">Category</label>
-                <button type="button" className="text-amber-800 underline underline-offset-4 py-2" onClick={() => setNewCategory(v => !v)}>
+                <button type="button" className="text-[var(--metal)] underline underline-offset-4 py-2" onClick={() => setNewCategory(v => !v)}>
                   {newCategory ? 'Choose existing' : '+ New category'}
                 </button>
               </div>
@@ -351,10 +345,10 @@ function ManageProducts({catalog, reset, onChanged}: {catalog: Catalog; reset: n
       <div className="flex gap-4 sm:gap-8">
         {[false,true].map(hidden => <button key={String(hidden)} aria-pressed={showRemoved === hidden}
           className={'flex items-center gap-1.5 sm:gap-2 py-3 min-h-12 border-b-[3px] -mb-px text-sm sm:text-base font-semibold ' +
-            (showRemoved === hidden ? 'border-amber-500' : 'border-transparent text-stone-500 hover:text-stone-900')}
+            (showRemoved === hidden ? 'border-[var(--metal)]' : 'border-transparent text-stone-500 hover:text-stone-900')}
           onClick={() => {setShowRemoved(hidden); clear()}}>
           {hidden ? 'Removed' : 'Published'}
-          <span className={'px-2 py-0.5 rounded-full text-xs tabular-nums ' + (showRemoved === hidden ? 'bg-[#ffe7bb] text-amber-950' : 'bg-stone-200 text-stone-600')}>
+          <span className={'px-2 py-0.5 rounded-full text-xs tabular-nums ' + (showRemoved === hidden ? 'bg-[var(--gold)] text-amber-950' : 'bg-stone-200 text-stone-600')}>
             {hidden ? removed.length : products.length}
           </span>
         </button>)}
@@ -389,7 +383,7 @@ function ManageProducts({catalog, reset, onChanged}: {catalog: Catalog; reset: n
       {retryId && <button className="underline" disabled={busy} onClick={() => cleanup(retryId)}>Retry photo removal</button>}
       {!retryId && <button className={iconButton + ' ml-auto'} aria-label="Dismiss" onClick={() => setNotice('')}><X size={18}/></button>}
     </div>}
-    {loading ? <div role="status" className="py-20 text-center text-stone-500">Loading products…</div>
+    {loading ? <StudioLoader />
       : error ? <p role="alert">Unable to load the catalog. Please refresh.</p>
       : !canManage ? <p role="alert">Product management is unavailable. Check the Supabase setup.</p>
       : !items.length ? <div className="text-center rounded-2xl border border-dashed border-stone-300 bg-white p-8 sm:p-16">
@@ -405,7 +399,7 @@ function ManageProducts({catalog, reset, onChanged}: {catalog: Catalog; reset: n
             (compact ? 'w-14 h-16 sm:w-16 sm:h-18 rounded-lg shrink-0' : 'w-full aspect-[4/5] sm:aspect-[5/4]')}/>
           <div className={compact ? 'flex-1 min-w-0 sm:flex sm:items-center sm:gap-3' : 'p-3 sm:p-4'}>
             <div className="min-w-0 flex-1 [overflow-wrap:anywhere]">
-              <p className="uppercase text-[10px] sm:text-[11px] text-[#906019] font-bold tracking-[.13em]">{p.category}</p>
+              <p className="uppercase text-[10px] sm:text-[11px] text-[var(--metal)] font-bold tracking-[.13em]">{p.category}</p>
               <h3 className="font-serif text-[17px] sm:text-xl font-semibold leading-tight mt-1">{p.title}</h3>
             </div>
             <div className={'text-xs sm:text-sm text-stone-600 [overflow-wrap:anywhere] ' + (compact ? 'sm:text-right sm:max-w-[40%]' : 'mt-2')}>
