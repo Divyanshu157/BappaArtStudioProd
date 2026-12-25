@@ -5,6 +5,10 @@ const urls = [
   ...(await read('sitemap.xml')).matchAll(/<loc>(.*?)<\/loc>/g),
 ].map((m) => m[1]);
 const gallery = await read('products.html');
+const admin = await read('admin.html');
+assert.match(admin, /name="robots" content="noindex/);
+assert.match(admin, /<div id="root"><\/div>/);
+assert.match(admin, /<script type="module"[^>]*src=/);
 assert.equal(urls.length, new Set(urls).size);
 assert.ok(urls.includes('https://www.bappaartstudio.com/products'));
 for (const url of urls) {

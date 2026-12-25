@@ -13,6 +13,14 @@ await build({
 });
 const { generate } = await import('../node_modules/.studio-ssr/render.mjs');
 const shell = await readFile('dist/index.html', 'utf8');
+// Serve the sign-in route directly with cleanUrls, outside the public sitemap.
+await writeFile(
+  'dist/admin.html',
+  shell.replace(
+    '<!-- page-meta -->',
+    '<title>Studio Admin</title><meta name="robots" content="noindex, nofollow">',
+  ),
+);
 const urls = [];
 for (const { path, url, metadata, body } of await generate()) {
   const file = 'dist' + (path === '/' ? '/index' : path) + '.html';
