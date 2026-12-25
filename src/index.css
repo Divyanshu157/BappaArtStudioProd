@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Playfair Display", serif;
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond Variable", serif;
   --color-accent: #fca311;
   --color-gold: #d4af37;
   --color-marble: #f8f9fa;
@@ -17,8 +17,8 @@
 
   html,
   body {
-    overflow-x: hidden;
-    scroll-behavior: smooth;
+    overflow-x: clip;
+    scroll-behavior: auto;
   }
 
   body {

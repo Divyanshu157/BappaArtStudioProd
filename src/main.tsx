@@ -15,8 +15,18 @@ document.addEventListener('dragstart', (event) => {
   if (event.target instanceof HTMLImageElement) event.preventDefault();
 }, true);
 
+document.querySelectorAll('[data-prerender]').forEach(node=>node.remove());
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />
   </StrictMode>,
 );
+import './studio.css';
+
+import './journal.css';
+
+import './reviews.css';
+import './backgrounds.css';
+
+import './page-themes.css';
+import './components/layout/procession.css';

@@ -38,7 +38,7 @@ export const Reveal = ({ children, width = "100%", className = "", delay = 0.25,
     <div ref={ref} className={className} style={{ position: "relative", width }}>
       <motion.div
         variants={variants}
-        initial="hidden"
+        initial={import.meta.env.SSR ? false : "hidden"}
         animate={mainControls}
         transition={{ duration: 0.5, delay }}
       >
